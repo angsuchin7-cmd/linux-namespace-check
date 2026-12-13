@@ -1,0 +1,23 @@
+name: Linux namespace check
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check namespace and firewall
+        shell: bash
+        run: |
+          set -eux
+          uname -s
+          namespace="netcheck-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          sudo ip netns add "$namespace"
+          trap 'sudo ip netns delete "$namespace"' EXIT
+          sudo ip netns exec "$namespace" iptables -A OUTPUT -j DROP
+          sudo ip netns exec "$namespace" iptables -C OUTPUT -j DROP
+          echo "PASS: namespace created and firewall rule verified"

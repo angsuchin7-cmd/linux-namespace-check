@@ -1,0 +1,18 @@
+# Linux Namespace Check
+
+This repository contains a manually triggered GitHub Actions workflow
+that checks whether an Ubuntu runner can create a temporary network
+namespace and apply and verify a firewall rule inside it.
+
+## Run the check
+
+1. Open the **Actions** tab.
+2. Select **Linux namespace check**.
+3. Click **Run workflow**.
+4. Open the run and expand **Check namespace and firewall**.
+
+Look for `PASS: namespace created and firewall rule verified`.
+If a command fails, the step log shows the command and its error.
+
+The workflow removes the temporary namespace when the step exits.
+The test commands send no network probes.
